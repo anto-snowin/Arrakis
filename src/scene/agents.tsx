@@ -92,7 +92,7 @@ export function Agent({ id }: { id: AgentId }) {
         {walker.carry && <Box size={[0.52, 0.66, 0.04]} color="#ffffff" at={[0, 0.5, 0.5]} turn={[-0.25, 0, 0]} />}
       </group>
       {/* zero-size anchor above the head; the bubble grows upwards from the name */}
-      <Html position={[0, 2.75, 0]} center zIndexRange={[30, 20]} style={{ pointerEvents: 'none' }}>
+      <Html position={[0, 2.75, 0]} center zIndexRange={bubble ? [39, 31] : [30, 20]} style={{ pointerEvents: 'none' }}>
         <div className="tag-anchor">
           {bubble && <p className="bubble" key={bubble.key}>{bubble.text}{bubble.note && <small>{bubble.note}</small>}</p>}
           <button className="agent-tag" data-on={chosen || undefined} onClick={() => set({ panel: { kind: 'agent', id } })}>
