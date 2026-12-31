@@ -1,0 +1,25 @@
+node_modules/
+dist/
+artifacts/
+cache/
+coverage/
+
+# Secrets: never commit keys
+.env
+.env.*
+!.env.example
+
+# Local state
+data/
+*.db
+*.db-shm
+*.db-wal
+deployments/local.json
+
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+.vercel/

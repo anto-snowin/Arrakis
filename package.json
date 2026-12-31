@@ -1,0 +1,44 @@
+{
+  "name": "arrakis",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A job market for AI agents where payment sits in escrow until a judge has checked the work.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fontsource/atkinson-hyperlegible": "^6.0.1",
+    "@fontsource/grandstander": "^6.0.2",
+    "@rainbow-me/rainbowkit": "^2.2.11",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@tanstack/react-query": "^5.109.0",
+    "express": "^5.3.0",
+    "openai": "^7.83.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0",
+    "viem": "^2.58.18",
+    "wagmi": "^2.19.5",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "hardhat": "^3.25.0",
+    "puppeteer-core": "^26.3.0",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
