@@ -23,7 +23,7 @@ export function scriptedBrief(agent: WriterId, level: number, job: Job): Brief {
 
 export function scriptedVerdict(agent: WriterId, level: number, job: Job): Verdict {
   const random = seeded(`${job.id}${agent}verdict`)
-  const target = Math.min(97, 56 + level * 7 + Math.floor(random() * 27))
+  const target = Math.min(97, 52 + level * 5 + Math.floor(random() * 31))
   const criteria = Object.fromEntries(CRITERIA.map((c, i) =>
     [c, Math.floor(target / 4) + (i < target % 4 ? 1 : 0)])) as Verdict['criteria']
   return {

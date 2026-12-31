@@ -63,7 +63,7 @@ export type JobEvent =
   | { type: 'say'; agent: AgentId; text: string; source: Source }
   | { type: 'agents'; agents: Record<AgentId, AgentState> }
   | { type: 'problem'; message: string }
-  | { type: 'done'; outcome: 'paid' | 'refunded' | 'stuck' }
+  | { type: 'done'; /** 'failed': nothing was locked. 'stuck': locked, and only the poster can reclaim it. */ outcome: 'paid' | 'refunded' | 'failed' | 'stuck' }
 
 export interface LedgerRow { id: number; at: number; jobId: string | null; tx: Tx }
 
@@ -78,5 +78,6 @@ export interface TownStatus {
   quote: { ethIn: string; usdcOut: string; fee: number; at: number } | null
   agents: Record<AgentId, AgentState>
   profiles: Record<AgentId, { name: string; address: string | null; records: Record<string, string> }>
-  busy: boolean
+  /** The job being worked on right now, so late visitors can watch it. */
+  currentJob: Hex | null
 }

@@ -44,6 +44,14 @@
   "scripts": {
     "test": "node scripts/test.mjs",
     "contracts": "hardhat build",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "dev": "concurrently -k -n server,web \"tsx watch server/index.ts\" \"vite\"",
+    "dev:local": "npm run contracts && concurrently -k -n chain,server,web \"hardhat node\" \"tsx scripts/deploy.ts local && tsx server/index.ts --chain=local\" \"vite\"",
+    "build": "tsc && vite build",
+    "start": "tsx server/index.ts",
+    "keys": "tsx scripts/keys.ts",
+    "deploy": "npm run contracts && tsx scripts/deploy.ts sepolia",
+    "ens": "tsx scripts/ens.ts",
+    "test:e2e": "tsx scripts/e2e.mjs"
   }
 }

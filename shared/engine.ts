@@ -98,10 +98,7 @@ export async function runJob(job: Job, s: Services): Promise<void> {
   }
   const [author, text] = [winner, brief]
   await step('Review', () => reviewBrief(job, author, text, s).then(shareAgents))
-  await step('Bonus', async () => {
-    const tx = await s.bonus(job, author)
-    if (tx) s.emit({ type: 'tx', tx })
-  })
+  // The swap's USDC goes to the treasury, which is what the bonus is paid from.
   await step('Upgrade', async () => {
     const a = s.agents[author]
     const cost = upgradeCost(a.level)
@@ -113,6 +110,10 @@ export async function runJob(job: Job, s: Services): Promise<void> {
     a.level++
     s.emit({ type: 'upgrade', agent: author, level: a.level, ethIn: `${cost}`, usdcOut })
     shareAgents()
+  })
+  await step('Bonus', async () => {
+    const tx = await s.bonus(job, author)
+    if (tx) s.emit({ type: 'tx', tx })
   })
   await say(author, 'Your brief passed and you have been paid.')
   s.emit({ type: 'done', outcome: 'paid' })
